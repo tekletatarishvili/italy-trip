@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მილანი და რომი — მოგზაურობის გეგმა</title>
+<style>
+:root {
+  font: 16px/1.55 system-ui, sans-serif;
+  color: #161616;
+  background: #fff;
+  --ink: #161616;
+  --blue: #161616;
+  --muted: #515151;
+  --line: #d8d8d8;
+  --paper: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f5f5f5;
+  border-bottom: 1px solid #d4d4d4;
+  padding: clamp(2.5rem, 7vw, 5.5rem) 0 2rem;
+}
+header p {
+  display: inline-block;
+  margin: 0;
+  padding: .32rem .75rem;
+  border: 1px solid #969696;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: .875rem;
+  font-weight: 750;
+}
+h1 {
+  font-size: clamp(2.4rem, 8vw, 6.7rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  margin: .55rem 0 1.6rem;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+nav { display: flex; flex-wrap: wrap; gap: .55rem; }
+nav a {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #a6a6a6;
+  border-radius: 8px;
+  padding: .6rem .85rem;
+  font-weight: 700;
+  font-size: .875rem;
+  text-decoration: none;
+}
+nav a:first-child { color: white; background: var(--ink); border-color: var(--ink); }
+nav a:hover { color: white; background: var(--blue); border-color: var(--blue); }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.2rem);
+  padding: 2.25rem 0 4rem;
+  align-items: start;
+}
+section, aside { min-width: 0; scroll-margin-top: 1.25rem; }
+h2 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); line-height: 1.3; margin: 0 0 .85rem; letter-spacing: -.025em; }
+.card, .progress {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 0 0 .8rem;
+  padding: .85rem 1rem;
+}
+h3 { font-size: 1rem; margin: 0; color: #161616; overflow-wrap: anywhere; }
+.day { padding-top: 0; overflow: hidden; }
+.day h3 {
+  margin-inline: -1rem;
+  padding: .65rem 1rem;
+  color: #fff;
+  background: #151515;
+  font-size: 1.08rem;
+}
+.day-group { margin-top: .85rem; }
+.day-group h4 {
+  display: inline-block;
+  margin: 0;
+  padding: .22rem .55rem;
+  color: #222;
+  background: #ededed;
+  border-radius: 5px;
+  font-size: .875rem;
+}
+.day-group ul { margin-top: .15rem; }
+.day .empty { padding-top: .35rem; }
+ul { padding: 0; margin: .35rem 0 0; list-style: none; }
+li + li { border-top: 1px solid #e6e6e6; }
+label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .7rem;
+  align-items: start;
+  padding: .62rem .25rem;
+  border-radius: 7px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+label:hover { background: #f4f4f4; }
+input { width: 1.16rem; height: 1.16rem; margin: .2rem 0 0; accent-color: var(--blue); }
+:focus-visible { outline: 3px solid #333; outline-offset: 3px; }
+.time {
+  display: inline-block;
+  color: #222;
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+  font-weight: 800;
+  margin-right: .5rem;
+  padding: .04rem .32rem;
+  border-radius: 4px;
+  background: #efefef;
+}
+small, .empty, #status { color: var(--muted); font-size: .875rem; }
+small { display: block; }
+.empty, #status { margin: .35rem 0 0; }
+input:checked + span .task { text-decoration: line-through; color: var(--muted); }
+.progress { background: #f3f3f3; border-color: #d3d3d3; }
+progress { display: block; width: 100%; height: .72rem; margin: .5rem 0 .1rem; accent-color: var(--blue); }
+#saved { grid-column: 1 / -1; border-top: 1px solid #d4d4d4; padding-top: 1.25rem; }
+#saved > p { margin: -.4rem 0 1rem; }
+#saved a { color: #232323; text-underline-offset: 3px; }
+#saved-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
+#saved-list .card { margin: 0; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 28px); }
+  main, #saved-list { grid-template-columns: minmax(0, 1fr); }
+  main { padding-top: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p>10–16 დეკემბერი</p>
+<h1>მილანი და რომი</h1>
+<nav aria-label="განყოფილებები"><a href="#plan">მოგზაურობის გეგმა</a><a href="#food">კვების ობიექტები</a><a href="#saved">შენახული ადგილები</a></nav>
+</div></header>
+<main class="wrap">
+<section id="plan" aria-labelledby="plan-title">
+<h2 id="plan-title">მოგზაურობის ჩექლისტი</h2>
+<div class="progress"><strong id="count" aria-live="polite"></strong><progress id="progress" aria-label="მოგზაურობის გეგმის პროგრესი"></progress><p id="status" hidden>ამ ბრაუზერში მონიშვნების ავტომატური შენახვა ვერ მოხერხდა.</p></div>
+<div id="days"></div>
+</section>
+<aside id="food" aria-labelledby="food-title">
+<h2 id="food-title">კვების ობიექტები</h2>
+<div id="food-list"></div>
+</aside>
+<section id="saved" aria-labelledby="saved-title">
+<h2 id="saved-title">Google Maps-ზე შენახული ადგილები</h2>
+<p><a href="https://maps.app.goo.gl/UyioZimh1VZSFEaU7">სრული სია Google Maps-ზე</a></p>
+<div id="saved-list"></div>
+</section>
+</main>
+<script>
+const days = [
+  [10, [
+    ["eat", "20:00", "საჭმელად გასვლა"],
+    ["pizza", "", "Pizza AM"],
+    ["gloria", "21:30", "Gloria Osteria Milano"],
+    ["market", "", "Carrefour Express", "ჩანაწერში მითითებულია, რომ 22:00-მდე ღიაა"],
+    ["walk", "", "სეირნობა დუომოსთან"]
+  ]],
+  [11, [
+    ["marchesi", "", "საუზმე — Marchesi 1824"],
+    ["duomo", "12:00", "Duomo", "ორივე"],
+    ["shopping", "", "შოპინგი ემანუელის დივრებში"],
+    ["cafe", "", "თათომ რომ თქვა, ის კაფე"],
+    ["supper", "15:15", "საიდუმლო სერობა"],
+    ["tali", "", "თალი"]
+  ]],
+  [12, [
+    ["departure", "09:25", "მატარებელი გადის"],
+    ["arrival", "12:25", "მატარებელი ჩადის"],
+    ["vatican", "14:00", "ვატიკანი", "ადგილზე იყავი 13:30-ზე"]
+  ]],
+  [13, []],
+  [14, [
+    ["bags", "12:00", "ჩანთების დატოვება", "Via della Minerva"],
+    ["rome-meal", "19:00", "ვჭამოთ რომში ან პიცა წავიღოთ"],
+    ["rome-return", "20:00", "რომში დაბრუნება"]
+  ]],
+  [15, [
+    ["gallery", "12:00", "პინაკოტეკა"],
+    ["lunch", "14:00", "მილანში ვჭამოთ"],
+    ["outlet", "", "აუთლეტ ვილიჯი"],
+    ["dinner", "21:00", "მილანში ვჭამოთ"]
+  ]],
+  [16, []]
+];
+const food = [
+  ["10 დეკემბერი", [
+    ["pizza", "", "Pizza AM"],
+    ["gloria", "21:30", "Gloria Osteria Milano"]
+  ]],
+  ["11 დეკემბერი", [
+    ["marchesi", "", "Marchesi 1824", "საუზმე"],
+    ["cafe", "", "თათოს ნახსენები კაფე", "სახელი ჩანაწერში არ არის"]
+  ]],
+  ["კვების გეგმები", [
+    ["rome-meal", "19:00", "რომში ჭამა ან პიცის წაღება", "14 დეკემბერი"],
+    ["lunch", "14:00", "მილანში ჭამა", "15 დეკემბერი"],
+    ["dinner", "21:00", "მილანში ჭამა", "15 დეკემბერი"]
+  ]],
+  ["სურსათის მაღაზია", [
+    ["market", "", "Carrefour Express", "10 დეკემბერი · ჩანაწერში მითითებულია 22:00-მდე"]
+  ]]
+];
+const savedPlaces = [
+  ["რომი და ვატიკანი", [
+    ["maps-giolitti", "Giolitti", "კვება · რომი"],
+    ["vatican", "Vatican Museums", "ღირსშესანიშნაობა · 12 დეკემბერი"]
+  ]],
+  ["მილანი · კვება", [
+    ["gloria", "Gloria Osteria Milano", "10 დეკემბერი"],
+    ["pizza", "Pizza AM", "10 დეკემბერი"],
+    ["market", "Carrefour Express", "სურსათის მაღაზია · 10 დეკემბერი"],
+    ["maps-marchesi-1", "Marchesi 1824 · პირველი ჩანაწერი", "ფილიალი დღის გეგმაში მითითებული არ არის"],
+    ["maps-marchesi-2", "Marchesi 1824 · მეორე ჩანაწერი", "ფილიალი დღის გეგმაში მითითებული არ არის"],
+    ["maps-crazy-pizza", "Crazy Pizza Milan"],
+    ["maps-piz", "Piz"],
+    ["maps-la-gioia", "La Gioia San Marco"],
+    ["maps-peck", "Peck"],
+    ["maps-asso", "Asso Di Fiori Osteria Dei Formaggi"],
+    ["maps-meatball", "The Meatball Family"],
+    ["maps-daimyo", "Daimyo Restaurant Milano"],
+    ["maps-via-pasteria", "Via Pasteria – Corso Italia"],
+    ["maps-il-balda", "Il Balda"],
+    ["maps-luini", "Panzerotti Luini"],
+    ["maps-fortunata", "Osteria da Fortunata – Moscova Milano"]
+  ]],
+  ["მილანი · ღირსშესანიშნაობები", [
+    ["duomo", "Duomo di Milano", "11 დეკემბერი"],
+    ["shopping", "Galleria Vittorio Emanuele II", "11 დეკემბერი"],
+    ["maps-scala", "Teatro alla Scala"],
+    ["gallery", "Pinacoteca di Brera", "15 დეკემბერი"],
+    ["supper", "Basilica di Santa Maria delle Grazie", "საიდუმლო სერობა · 11 დეკემბერი"]
+  ]],
+  ["სხვა შენახული ადგილები", [
+    ["outlet", "Designer Outlet Serravalle", "15 დეკემბერი"],
+    ["maps-rogoredo", "Milan Rogoredo", "მატარებლის სადგური"],
+    ["maps-qc", "QC room Milano Porta Romana"],
+    ["maps-corso", "Corso di Porta Vigentina, 36", "მილანი"],
+    ["maps-chiesa", "Chiesa di Santa Maria", "ზუსტი მდებარეობა დასაზუსტებელია"]
+  ]]
+];
+const categories = [
+  ["ღირსშესანიშნაობები", new Set(["walk", "duomo", "supper", "vatican", "gallery", "shopping"])],
+  ["კვება", new Set(["eat", "pizza", "gloria", "marchesi", "cafe", "rome-meal", "lunch", "dinner"])]
+];
+const storageKey = "italy-trip-dec-checklist-v1";
+const tasks = days.flatMap(([, rows]) => rows);
+const status = document.getElementById("status");
+let checked = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  if (Array.isArray(saved)) checked = new Set(saved);
+} catch { status.hidden = false; }
+
+const controls = new Map();
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function updateProgress() {
+  const done = tasks.filter(([id]) => checked.has(id)).length;
+  document.getElementById("count").textContent = `მონიშნულია ${done} / ${tasks.length}`;
+  const progress = document.getElementById("progress");
+  progress.max = tasks.length;
+  progress.value = done;
+}
+function makeCard(title, rows) {
+  const card = element("div", "", "card");
+  card.append(element("h3", title));
+  if (!rows.length) {
+    card.append(element("p", "ამ დღისთვის გეგმები არ არის მითითებული.", "empty"));
+    return card;
+  }
+  card.append(makeList(rows));
+  return card;
+}
+function makeList(rows) {
+  const list = element("ul");
+  for (const [id, time, name, note] of rows) {
+    const item = element("li");
+    const label = element("label");
+    const box = element("input");
+    box.type = "checkbox";
+    box.checked = checked.has(id);
+    if (!controls.has(id)) controls.set(id, []);
+    controls.get(id).push(box);
+    box.addEventListener("change", () => {
+      if (box.checked) checked.add(id);
+      else checked.delete(id);
+      for (const linkedBox of controls.get(id)) linkedBox.checked = box.checked;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...checked]));
+        status.hidden = true;
+      } catch { status.hidden = false; }
+      updateProgress();
+    });
+    const copy = element("span");
+    if (time) copy.append(element("span", time, "time"));
+    copy.append(element("span", name, "task"));
+    if (note) copy.append(element("small", note));
+    label.append(box, copy);
+    item.append(label);
+    list.append(item);
+  }
+  return list;
+}
+function makeDay(day, rows) {
+  const title = `${day} დეკემბერი`;
+  if (!rows.length) return makeCard(title, rows);
+
+  const card = element("article", "", "card day");
+  card.append(element("h3", title));
+  const groups = [
+    ...categories.map(([name, ids]) => [name, rows.filter(([id]) => ids.has(id))]),
+    ["სხვა გეგმები", rows.filter(([id]) => !categories.some(([, ids]) => ids.has(id)))]
+  ];
+  for (const [name, entries] of groups) {
+    if (!entries.length) continue;
+    const group = element("div", "", "day-group");
+    group.append(element("h4", name), makeList(entries));
+    card.append(group);
+  }
+  return card;
+}
+for (const [day, rows] of days) {
+  document.getElementById("days").append(makeDay(day, rows));
+}
+for (const [title, rows] of food) {
+  document.getElementById("food-list").append(makeCard(title, rows));
+}
+for (const [title, rows] of savedPlaces) {
+  const entries = rows.map(([id, name, note]) => [id, "", name, note]);
+  document.getElementById("saved-list").append(makeCard(title, entries));
+}
+updateProgress();
+</script>
+</body>
+</html>
