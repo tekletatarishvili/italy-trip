@@ -2,166 +2,114 @@
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbe4ea">
 <title>მილანი და რომი — მოგზაურობის გეგმა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  font: 16px/1.55 system-ui, sans-serif;
-  color: #161616;
-  background: #fff;
-  --ink: #161616;
-  --blue: #161616;
-  --muted: #515151;
-  --line: #d8d8d8;
-  --paper: #fff;
+:root{
+  --bg:#fdf1f4;--bg2:#fbe4ea;--card:#ffffff;--ink:#3b2230;--mute:#8a6a78;
+  --rose:#e35d8a;--rose2:#f7c6d5;--rose3:#fde8ee;--line:#f3d3dd;
 }
-* { box-sizing: border-box; }
-body { margin: 0; }
-.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #f5f5f5;
-  border-bottom: 1px solid #d4d4d4;
-  padding: clamp(2.5rem, 7vw, 5.5rem) 0 2rem;
-}
-header p {
-  display: inline-block;
-  margin: 0;
-  padding: .32rem .75rem;
-  border: 1px solid #969696;
-  border-radius: 999px;
-  background: #fff;
-  color: #333;
-  font-size: .875rem;
-  font-weight: 750;
-}
-h1 {
-  font-size: clamp(2.4rem, 8vw, 6.7rem);
-  line-height: 1.06;
-  letter-spacing: -.035em;
-  margin: .55rem 0 1.6rem;
-  font-weight: 850;
-  overflow-wrap: anywhere;
-}
-nav { display: flex; flex-wrap: wrap; gap: .55rem; }
-nav a {
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid #a6a6a6;
-  border-radius: 8px;
-  padding: .6rem .85rem;
-  font-weight: 700;
-  font-size: .875rem;
-  text-decoration: none;
-}
-nav a:first-child { color: white; background: var(--ink); border-color: var(--ink); }
-nav a:hover { color: white; background: var(--blue); border-color: var(--blue); }
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 2.2rem);
-  padding: 2.25rem 0 4rem;
-  align-items: start;
-}
-section, aside { min-width: 0; scroll-margin-top: 1.25rem; }
-h2 { font-size: clamp(1.2rem, 2.6vw, 1.65rem); line-height: 1.3; margin: 0 0 .85rem; letter-spacing: -.025em; }
-.card, .progress {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  margin: 0 0 .8rem;
-  padding: .85rem 1rem;
-}
-h3 { font-size: 1rem; margin: 0; color: #161616; overflow-wrap: anywhere; }
-.day { padding-top: 0; overflow: hidden; }
-.day h3 {
-  margin-inline: -1rem;
-  padding: .65rem 1rem;
-  color: #fff;
-  background: #151515;
-  font-size: 1.08rem;
-}
-.day-group { margin-top: .85rem; }
-.day-group h4 {
-  display: inline-block;
-  margin: 0;
-  padding: .22rem .55rem;
-  color: #222;
-  background: #ededed;
-  border-radius: 5px;
-  font-size: .875rem;
-}
-.day-group ul { margin-top: .15rem; }
-.day .empty { padding-top: .35rem; }
-ul { padding: 0; margin: .35rem 0 0; list-style: none; }
-li + li { border-top: 1px solid #e6e6e6; }
-label {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: .7rem;
-  align-items: start;
-  padding: .62rem .25rem;
-  border-radius: 7px;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-label:hover { background: #f4f4f4; }
-input { width: 1.16rem; height: 1.16rem; margin: .2rem 0 0; accent-color: var(--blue); }
-:focus-visible { outline: 3px solid #333; outline-offset: 3px; }
-.time {
-  display: inline-block;
-  color: #222;
-  font-variant-numeric: tabular-nums;
-  font-size: .875rem;
-  font-weight: 800;
-  margin-right: .5rem;
-  padding: .04rem .32rem;
-  border-radius: 4px;
-  background: #efefef;
-}
-small, .empty, #status { color: var(--muted); font-size: .875rem; }
-small { display: block; }
-.empty, #status { margin: .35rem 0 0; }
-input:checked + span .task { text-decoration: line-through; color: var(--muted); }
-.progress { background: #f3f3f3; border-color: #d3d3d3; }
-progress { display: block; width: 100%; height: .72rem; margin: .5rem 0 .1rem; accent-color: var(--blue); }
-#saved { grid-column: 1 / -1; border-top: 1px solid #d4d4d4; padding-top: 1.25rem; }
-#saved > p { margin: -.4rem 0 1rem; }
-#saved a { color: #232323; text-underline-offset: 3px; }
-#saved-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
-#saved-list .card { margin: 0; }
-@media (max-width: 720px) {
-  .wrap { width: calc(100% - 28px); }
-  main, #saved-list { grid-template-columns: minmax(0, 1fr); }
-  main { padding-top: 1.4rem; }
-}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(760px,100% - 28px);margin-inline:auto}
+
+header{background:linear-gradient(160deg,#fde2ea 0%,#fbd3df 55%,#f9c4d4 100%);padding:calc(28px + env(safe-area-inset-top)) 0 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffff99,transparent 70%)}
+.dates{display:inline-flex;align-items:center;gap:6px;background:#ffffffcc;color:var(--rose);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+h1{margin:12px 0 4px;font-size:clamp(34px,10vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.sub{margin:0;color:#7a5161;font-size:15px}
+
+.tabsbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:0 4px 14px #e35d8a14}
+.tab{appearance:none;border:0;background:transparent;color:var(--mute);font:600 14px/1.2 inherit;font-family:inherit;min-height:46px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;transition:background .15s,color .15s}
+.tab .ic{font-size:18px;line-height:1}
+.tab[aria-selected="true"]{background:var(--rose);color:#fff;box-shadow:0 4px 12px #e35d8a55}
+.tab:focus-visible{outline:3px solid var(--rose2);outline-offset:2px}
+
+main{padding:18px 0 calc(40px + env(safe-area-inset-bottom))}
+.panel[hidden]{display:none}
+h2{font-size:20px;margin:6px 0 12px;font-weight:800}
+
+.progress{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:54px;height:54px;flex:none;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--rose3) 0);display:grid;place-items:center}
+.ring span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--rose)}
+.progress b{display:block;font-size:16px}
+.progress small{color:var(--mute);font-size:13px}
+
+.daychips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.daychips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:6px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-align:center;min-width:54px}
+.chip small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+.chip.done{background:var(--rose3);border-color:var(--rose2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;overflow:hidden;box-shadow:0 2px 10px #e35d8a0d;scroll-margin-top:84px}
+.card h3{margin:0;padding:12px 16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day h3{background:var(--rose3);color:#a8325a}
+.day h3 .cnt{font-size:12px;font-weight:700;color:var(--rose);background:#fff;border-radius:999px;padding:2px 8px}
+.group{padding:4px 12px 8px}
+.group h4{margin:10px 4px 2px;font-size:12px;font-weight:700;color:var(--mute);text-transform:none;letter-spacing:.02em}
+ul{list-style:none;margin:0;padding:0 12px 8px}
+.group ul{padding:0}
+li+li{border-top:1px solid #f8e3ea}
+label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:11px 4px;cursor:pointer;border-radius:10px}
+label:active{background:#fdf1f4}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--rose2);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:.15s}
+input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+input[type=checkbox]:checked{background:var(--rose);border-color:var(--rose)}
+input[type=checkbox]:checked::after{opacity:1}
+input[type=checkbox]:focus-visible{outline:3px solid var(--rose2);outline-offset:2px}
+.time{display:inline-block;font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:#a8325a;background:var(--rose3);border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+.task{font-weight:500}
+input:checked+span .task{text-decoration:line-through;color:var(--mute)}
+small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.empty{margin:0;padding:6px 16px 14px;color:var(--mute);font-size:14px}
+.mapslink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;margin:0 0 14px;box-shadow:0 6px 16px #e35d8a40}
+#status{color:#b4235a;font-size:13px;margin:6px 0 0}
+@media (min-width:700px){.tab{flex-direction:row;gap:8px;font-size:15px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<p>10–16 დეკემბერი</p>
-<h1>მილანი და რომი</h1>
-<nav aria-label="განყოფილებები"><a href="#plan">მოგზაურობის გეგმა</a><a href="#food">კვების ობიექტები</a><a href="#saved">შენახული ადგილები</a></nav>
+  <span class="dates">✈️ 10–16 დეკემბერი</span>
+  <h1>მილანი და რომი</h1>
+  <p class="sub">გეგმა, კვება და შენახული ადგილები</p>
 </div></header>
+
+<div class="tabsbar"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="განყოფილებები">
+    <button class="tab" role="tab" id="t-plan" aria-controls="plan" aria-selected="true"><span class="ic">🗓️</span>გეგმა</button>
+    <button class="tab" role="tab" id="t-food" aria-controls="food" aria-selected="false" tabindex="-1"><span class="ic">🍝</span>კვება</button>
+    <button class="tab" role="tab" id="t-saved" aria-controls="saved" aria-selected="false" tabindex="-1"><span class="ic">📍</span>ადგილები</button>
+  </div>
+</div></div>
+
 <main class="wrap">
-<section id="plan" aria-labelledby="plan-title">
-<h2 id="plan-title">მოგზაურობის ჩექლისტი</h2>
-<div class="progress"><strong id="count" aria-live="polite"></strong><progress id="progress" aria-label="მოგზაურობის გეგმის პროგრესი"></progress><p id="status" hidden>ამ ბრაუზერში მონიშვნების ავტომატური შენახვა ვერ მოხერხდა.</p></div>
-<div id="days"></div>
-</section>
-<aside id="food" aria-labelledby="food-title">
-<h2 id="food-title">კვების ობიექტები</h2>
-<div id="food-list"></div>
-</aside>
-<section id="saved" aria-labelledby="saved-title">
-<h2 id="saved-title">Google Maps-ზე შენახული ადგილები</h2>
-<p><a href="https://maps.app.goo.gl/UyioZimh1VZSFEaU7">სრული სია Google Maps-ზე</a></p>
-<div id="saved-list"></div>
-</section>
+  <section id="plan" class="panel" role="tabpanel" aria-labelledby="t-plan">
+    <div class="progress">
+      <div class="ring" id="ring"><span id="pct">0%</span></div>
+      <div><b id="count"></b><small>მონიშნე, რაც უკვე გააკეთე</small><p id="status" hidden>ამ ბრაუზერში მონიშვნების შენახვა ვერ მოხერხდა.</p></div>
+    </div>
+    <div class="daychips" id="chips"></div>
+    <div id="days"></div>
+  </section>
+  <section id="food" class="panel" role="tabpanel" aria-labelledby="t-food" hidden>
+    <h2>კვების ობიექტები</h2>
+    <div id="food-list"></div>
+  </section>
+  <section id="saved" class="panel" role="tabpanel" aria-labelledby="t-saved" hidden>
+    <h2>Google Maps-ზე შენახული</h2>
+    <a class="mapslink" href="https://maps.app.goo.gl/UyioZimh1VZSFEaU7" target="_blank" rel="noopener">🗺️ სრული სია Google Maps-ზე</a>
+    <div id="saved-list"></div>
+  </section>
 </main>
+
 <script>
+
 const days = [
   [10, [
     ["eat", "20:00", "საჭმელად გასვლა"],
@@ -257,6 +205,7 @@ const categories = [
   ["ღირსშესანიშნაობები", new Set(["walk", "duomo", "supper", "vatican", "gallery", "shopping"])],
   ["კვება", new Set(["eat", "pizza", "gloria", "marchesi", "cafe", "rome-meal", "lunch", "dinner"])]
 ];
+
 const storageKey = "italy-trip-dec-checklist-v1";
 const tasks = days.flatMap(([, rows]) => rows);
 const status = document.getElementById("status");
@@ -267,88 +216,110 @@ try {
 } catch { status.hidden = false; }
 
 const controls = new Map();
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+
 function updateProgress() {
   const done = tasks.filter(([id]) => checked.has(id)).length;
+  const p = tasks.length ? Math.round(done / tasks.length * 100) : 0;
   document.getElementById("count").textContent = `მონიშნულია ${done} / ${tasks.length}`;
-  const progress = document.getElementById("progress");
-  progress.max = tasks.length;
-  progress.value = done;
-}
-function makeCard(title, rows) {
-  const card = element("div", "", "card");
-  card.append(element("h3", title));
-  if (!rows.length) {
-    card.append(element("p", "ამ დღისთვის გეგმები არ არის მითითებული.", "empty"));
-    return card;
-  }
-  card.append(makeList(rows));
-  return card;
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("ring").style.setProperty("--p", p);
+  document.querySelectorAll(".chip").forEach(c => {
+    const rows = days.find(([d]) => String(d) === c.dataset.day)[1];
+    c.classList.toggle("done", rows.length > 0 && rows.every(([id]) => checked.has(id)));
+  });
+  document.querySelectorAll(".day").forEach(card => {
+    const rows = days.find(([d]) => String(d) === card.dataset.day)[1];
+    const cnt = card.querySelector(".cnt");
+    if (cnt) cnt.textContent = `${rows.filter(([id]) => checked.has(id)).length}/${rows.length}`;
+  });
 }
 function makeList(rows) {
-  const list = element("ul");
+  const list = el("ul");
   for (const [id, time, name, note] of rows) {
-    const item = element("li");
-    const label = element("label");
-    const box = element("input");
+    const item = el("li"), label = el("label"), box = el("input");
     box.type = "checkbox";
     box.checked = checked.has(id);
     if (!controls.has(id)) controls.set(id, []);
     controls.get(id).push(box);
     box.addEventListener("change", () => {
-      if (box.checked) checked.add(id);
-      else checked.delete(id);
-      for (const linkedBox of controls.get(id)) linkedBox.checked = box.checked;
-      try {
-        localStorage.setItem(storageKey, JSON.stringify([...checked]));
-        status.hidden = true;
-      } catch { status.hidden = false; }
+      if (box.checked) checked.add(id); else checked.delete(id);
+      for (const b of controls.get(id)) b.checked = box.checked;
+      try { localStorage.setItem(storageKey, JSON.stringify([...checked])); status.hidden = true; } catch { status.hidden = false; }
       updateProgress();
     });
-    const copy = element("span");
-    if (time) copy.append(element("span", time, "time"));
-    copy.append(element("span", name, "task"));
-    if (note) copy.append(element("small", note));
+    const copy = el("span");
+    if (time) copy.append(el("span", time, "time"));
+    copy.append(el("span", name, "task"));
+    if (note) copy.append(el("small", note, "note"));
     label.append(box, copy);
     item.append(label);
     list.append(item);
   }
   return list;
 }
+function makeCard(title, rows) {
+  const card = el("div", "", "card");
+  card.append(el("h3", title));
+  if (!rows.length) { card.append(el("p", "ამ დღისთვის გეგმები არ არის.", "empty")); return card; }
+  card.append(makeList(rows));
+  return card;
+}
 function makeDay(day, rows) {
-  const title = `${day} დეკემბერი`;
-  if (!rows.length) return makeCard(title, rows);
-
-  const card = element("article", "", "card day");
-  card.append(element("h3", title));
+  const card = el("article", "", "card day");
+  card.id = "day-" + day; card.dataset.day = day;
+  const h = el("h3", `${day} დეკემბერი`);
+  if (rows.length) h.append(el("span", "", "cnt"));
+  card.append(h);
+  if (!rows.length) { card.append(el("p", "ამ დღისთვის გეგმები არ არის.", "empty")); return card; }
   const groups = [
     ...categories.map(([name, ids]) => [name, rows.filter(([id]) => ids.has(id))]),
     ["სხვა გეგმები", rows.filter(([id]) => !categories.some(([, ids]) => ids.has(id)))]
   ];
   for (const [name, entries] of groups) {
     if (!entries.length) continue;
-    const group = element("div", "", "day-group");
-    group.append(element("h4", name), makeList(entries));
-    card.append(group);
+    const g = el("div", "", "group");
+    g.append(el("h4", name), makeList(entries));
+    card.append(g);
   }
   return card;
 }
+const wd = ["კვ", "ორ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"];
 for (const [day, rows] of days) {
   document.getElementById("days").append(makeDay(day, rows));
+  const chip = el("button", "", "chip");
+  chip.type = "button"; chip.dataset.day = day;
+  chip.append(document.createTextNode(day), el("small", wd[new Date(2026, 11, day).getDay()]));
+  chip.addEventListener("click", () => document.getElementById("day-" + day).scrollIntoView({ behavior: "smooth", block: "start" }));
+  document.getElementById("chips").append(chip);
 }
-for (const [title, rows] of food) {
-  document.getElementById("food-list").append(makeCard(title, rows));
-}
+for (const [title, rows] of food) document.getElementById("food-list").append(makeCard(title, rows));
 for (const [title, rows] of savedPlaces) {
-  const entries = rows.map(([id, name, note]) => [id, "", name, note]);
-  document.getElementById("saved-list").append(makeCard(title, entries));
+  document.getElementById("saved-list").append(makeCard(title, rows.map(([id, name, note]) => [id, "", name, note])));
 }
 updateProgress();
+
+// tabs
+const tabs = [...document.querySelectorAll(".tab")];
+function show(id, focus) {
+  for (const t of tabs) {
+    const on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  }
+  try { history.replaceState(null, "", "#" + id); } catch {}
+  window.scrollTo({ top: 0 });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => show(t.getAttribute("aria-controls")));
+  t.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].getAttribute("aria-controls"), true); }
+  });
+});
+const start = location.hash.slice(1);
+if (["plan", "food", "saved"].includes(start)) show(start);
 </script>
 </body>
 </html>
