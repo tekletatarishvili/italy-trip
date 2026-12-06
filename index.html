@@ -22,7 +22,9 @@ header{background:linear-gradient(160deg,#fde2ea 0%,#fbd3df 55%,#f9c4d4 100%);pa
 header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffff99,transparent 70%)}
 .dates{display:inline-flex;align-items:center;gap:6px;background:#ffffffcc;color:var(--rose);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
 h1{margin:12px 0 4px;font-size:clamp(34px,10vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-.sub{margin:0;color:#7a5161;font-size:15px}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.city{display:inline-flex;align-items:center;gap:6px;background:#ffffffd9;border-radius:12px;padding:6px 12px;font-size:14px;font-weight:600;color:#7a3653}.city b{font-weight:800;color:var(--rose)}
+.cbadge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#fff;color:#a8325a;margin-left:6px}.cbadge.ro{background:#fff4e6;color:#b4632a}
+.chip .cc{display:block;font-size:10px;font-weight:700;color:var(--rose)}.chip .cc.ro{color:#b4632a}
 
 .tabsbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:0 4px 14px #e35d8a14}
@@ -77,7 +79,7 @@ small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <header><div class="wrap">
   <span class="dates">✈️ 10–16 დეკემბერი</span>
   <h1>მილანი და რომი</h1>
-  <p class="sub">გეგმა, კვება და შენახული ადგილები</p>
+  <div class="cities"><span class="city mi">🏙️ მილანი <b>10–11 · 15–16</b></span><span class="city ro">🏛️ რომი <b>12–14</b></span></div>
 </div></header>
 
 <div class="tabsbar"><div class="wrap">
@@ -268,7 +270,10 @@ function makeCard(title, rows) {
 function makeDay(day, rows) {
   const card = el("article", "", "card day");
   card.id = "day-" + day; card.dataset.day = day;
-  const h = el("h3", `${day} დეკემბერი`);
+  const h = el("h3");
+  const ttl = el("span", `${day} დეკემბერი`);
+  ttl.append(el("span", (city(day) === "რომი" ? "🏛️ " : "🏙️ ") + city(day), "cbadge" + (city(day) === "რომი" ? " ro" : "")));
+  h.append(ttl);
   if (rows.length) h.append(el("span", "", "cnt"));
   card.append(h);
   if (!rows.length) { card.append(el("p", "ამ დღისთვის გეგმები არ არის.", "empty")); return card; }
@@ -284,12 +289,13 @@ function makeDay(day, rows) {
   }
   return card;
 }
+const city = d => (d >= 12 && d <= 14) ? "რომი" : "მილანი";
 const wd = ["კვ", "ორ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"];
 for (const [day, rows] of days) {
   document.getElementById("days").append(makeDay(day, rows));
   const chip = el("button", "", "chip");
   chip.type = "button"; chip.dataset.day = day;
-  chip.append(document.createTextNode(day), el("small", wd[new Date(2026, 11, day).getDay()]));
+  chip.append(document.createTextNode(day), el("small", wd[new Date(2026, 11, day).getDay()]), el("span", city(day) === "რომი" ? "რომი" : "მილანი", "cc" + (city(day) === "რომი" ? " ro" : "")));
   chip.addEventListener("click", () => document.getElementById("day-" + day).scrollIntoView({ behavior: "smooth", block: "start" }));
   document.getElementById("chips").append(chip);
 }
