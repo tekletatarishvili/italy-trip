@@ -70,6 +70,7 @@ input[type=checkbox]:focus-visible{outline:3px solid var(--rose2);outline-offset
 input:checked+span .task{text-decoration:line-through;color:var(--mute)}
 small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .empty{margin:0;padding:6px 16px 14px;color:var(--mute);font-size:14px}
+.mapslink.ro{background:#c9733a;box-shadow:0 6px 16px #c9733a40}
 .mapslink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;margin:0 0 14px;box-shadow:0 6px 16px #e35d8a40}
 .filter{display:flex;gap:6px;margin-top:8px;justify-content:center}
 .filter button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 13px/1 inherit;font-family:inherit;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
@@ -117,7 +118,8 @@ small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
   </section>
   <section id="saved" class="panel" role="tabpanel" aria-labelledby="t-saved" hidden>
     <h2>Google Maps-ზე შენახული</h2>
-    <a class="mapslink" href="https://maps.app.goo.gl/UyioZimh1VZSFEaU7" target="_blank" rel="noopener">🗺️ სრული სია Google Maps-ზე</a>
+    <a class="mapslink" data-city="მილანი" href="https://maps.app.goo.gl/UyioZimh1VZSFEaU7" target="_blank" rel="noopener">🗺️ მილანის სია Google Maps-ზე</a>
+    <a class="mapslink ro" data-city="რომი" href="https://maps.app.goo.gl/u9tymzVZLeHoeTNt8" target="_blank" rel="noopener">🗺️ რომის სია Google Maps-ზე</a>
     <div id="saved-list"></div>
   </section>
 </main>
@@ -173,14 +175,57 @@ const food = [
     ["lunch", "14:00", "მილანში ჭამა", "15 დეკემბერი"],
     ["dinner", "21:00", "მილანში ჭამა", "15 დეკემბერი"]
   ]],
+  ["რომი · საჭმელი", [
+    ["maps-giolitti", "", "Giolitti", "ნაყინი"],
+    ["maps-r-otello", "", "Otello", "რომაული · €20–30"],
+    ["maps-r-pancrazio", "", "Ristorante Pancrazio dal 1922", "€20–40"],
+    ["maps-r-borghiciana", "", "Borghiciana Pastificio Artigianale", "პასტა · €10–20"],
+    ["maps-r-rotonda", "", "Dolce Rotonda", "საკონდიტრო"],
+    ["maps-r-nonna", "", "I Dolci di Nonna Vincenza", "ტკბილეული"]
+  ]],
   ["სურსათის მაღაზია", [
     ["market", "", "Carrefour Express", "10 დეკემბერი · ჩანაწერში მითითებულია 22:00-მდე"]
   ]]
 ];
 const savedPlaces = [
-  ["რომი და ვატიკანი", [
-    ["maps-giolitti", "Giolitti", "კვება · რომი"],
-    ["vatican", "Vatican Museums", "ღირსშესანიშნაობა · 12 დეკემბერი"]
+  ["რომი · კვება", [
+    ["maps-giolitti", "Giolitti", "ნაყინი"],
+    ["maps-r-otello", "Otello", "რომაული სამზარეულო · €20–30"],
+    ["maps-r-pancrazio", "Ristorante Pancrazio dal 1922", "€20–40"],
+    ["maps-r-borghiciana", "Borghiciana Pastificio Artigianale", "პასტა · €10–20"],
+    ["maps-r-rotonda", "Dolce Rotonda", "საკონდიტრო · €1–10"],
+    ["maps-r-nonna", "I Dolci di Nonna Vincenza", "ტკბილეული"]
+  ]],
+  ["რომი · ღირსშესანიშნაობები", [
+    ["vatican", "Vatican Museums", "12 დეკემბერი"],
+    ["maps-r-stpeter", "Saint Peter’s Basilica", "წმ. პეტრეს ბაზილიკა"],
+    ["maps-r-colosseum", "Colosseum", "კოლიზეუმი"],
+    ["maps-r-pantheon", "Pantheon", "პანთეონი"],
+    ["maps-r-trevi", "Trevi Fountain", "ტრევის შადრევანი"],
+    ["maps-r-spanish", "Spanish Steps", "ესპანური კიბე"],
+    ["maps-r-navona", "Piazza Navona", "ნავონას მოედანი"],
+    ["maps-r-bocca", "Mouth of Truth", "ჭეშმარიტების პირი"],
+    ["maps-r-cordonata", "Cordonata Capitolina", "კაპიტოლიუმის კიბე"],
+    ["maps-r-gesu", "Church of the Most Holy Name of Jesus", "Il Gesù · ეკლესია"],
+    ["maps-r-ignatius", "Church of St Ignatius of Loyola", "ეკლესია"]
+  ]],
+  ["რომი · შოპინგი", [
+    ["maps-r-condotti", "Via dei Condotti", "ქუჩა"],
+    ["maps-r-babuino", "Via del Babuino", "ქუჩა"],
+    ["maps-r-borgognona", "Via Borgognona, 31", "მისამართი"],
+    ["maps-r-rinascente", "RINASCENTE Rome", "უნივერმაღი"],
+    ["maps-r-sordi", "Galleria Alberto Sordi", "სავაჭრო გალერეა"],
+    ["maps-r-tomford", "TOM FORD Roma", "ტანსაცმელი"],
+    ["maps-r-zara", "ZARA Rome", "ტანსაცმელი"],
+    ["maps-r-hm", "H&M", "ტანსაცმელი"],
+    ["maps-r-oysho", "Oysho", "Google Maps-ზე წერია, რომ სამუდამოდ დახურულია"],
+    ["maps-r-ohmygold", "Oh My Gold Italia (Roma)", "სამკაულები"],
+    ["maps-r-modus", "Modus Profumerie", "სუნამოები"],
+    ["maps-r-castelli", "Castelli Profumerie Srl", "სუნამოები"]
+  ]],
+  ["რომი · სურსათი", [
+    ["maps-r-coop", "Coop", "სუპერმარკეტი"],
+    ["maps-r-carrefour", "Carrefour Express", "სუპერმარკეტი · რომის სიაშია"]
   ]],
   ["მილანი · კვება", [
     ["gloria", "Gloria Osteria Milano", "10 დეკემბერი"],
@@ -316,7 +361,7 @@ for (const [day, rows] of days) {
 const dayNum = s => { const m = /(\d{1,2}) დეკემბერი/.exec(s || ""); return m ? +m[1] : null; };
 for (const [title, rows] of food) {
   document.getElementById("food-list").append(makeCard(title, rows, ([, , , note]) => {
-    const d = dayNum(title) ?? dayNum(note); return d ? city(d) : "both";
+    const d = dayNum(title) ?? dayNum(note); return d ? city(d) : title.startsWith("რომი") ? "რომი" : "both";
   }));
 }
 for (const [title, rows] of savedPlaces) {
@@ -331,7 +376,7 @@ function applyFilter(f) {
   try { localStorage.setItem("italy-trip-city", f); } catch {}
   document.querySelectorAll(".filter button").forEach(b => b.setAttribute("aria-checked", b.dataset.f === f));
   const ok = c => f === "all" || c === "both" || c === f;
-  document.querySelectorAll(".day, .chip, li[data-city]").forEach(n => n.toggleAttribute("data-hide", !ok(n.dataset.city)));
+  document.querySelectorAll(".day, .chip, li[data-city], a.mapslink[data-city]").forEach(n => n.toggleAttribute("data-hide", !ok(n.dataset.city)));
   document.querySelectorAll(".card.filt").forEach(c => {
     const lis = c.querySelectorAll("li[data-city]");
     c.toggleAttribute("data-hide", lis.length > 0 && [...lis].every(li => li.hasAttribute("data-hide")));
