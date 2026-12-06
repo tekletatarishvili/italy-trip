@@ -49,9 +49,11 @@ h2{font-size:20px;margin:6px 0 12px;font-weight:800}
 .chip small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
 .chip.done{background:var(--rose3);border-color:var(--rose2)}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;overflow:hidden;box-shadow:0 2px 10px #e35d8a0d;scroll-margin-top:84px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;overflow:hidden;box-shadow:0 2px 10px #e35d8a0d;scroll-margin-top:140px}
 .card h3{margin:0;padding:12px 16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .day h3{background:var(--rose3);color:#a8325a}
+.romelist h3{background:#fff1e3;color:#9a4f1c}.romelist .cnt{font-size:12px;font-weight:700;color:#b4632a;background:#fff;border-radius:999px;padding:2px 8px}
+.chip.list{background:#fff1e3;border-color:#f3d2b5}
 .day h3 .cnt{font-size:12px;font-weight:700;color:var(--rose);background:#fff;border-radius:999px;padding:2px 8px}
 .group{padding:4px 12px 8px}
 .group h4{margin:10px 4px 2px;font-size:12px;font-weight:700;color:var(--mute);text-transform:none;letter-spacing:.02em}
@@ -284,9 +286,12 @@ function updateProgress() {
   document.getElementById("pct").textContent = p + "%";
   document.getElementById("ring").style.setProperty("--p", p);
   document.querySelectorAll(".chip").forEach(c => {
-    const rows = days.find(([d]) => String(d) === c.dataset.day)[1];
+    const f = days.find(([d]) => String(d) === c.dataset.day); if (!f) return;
+    const rows = f[1];
     c.classList.toggle("done", rows.length > 0 && rows.every(([id]) => checked.has(id)));
   });
+  const rc = document.querySelector(".rcnt");
+  if (rc) { const ids = [...new Set(savedPlaces.filter(([t]) => t.startsWith("რომი")).flatMap(([, r]) => r.map(([id]) => id)))]; rc.textContent = `${ids.filter(id => checked.has(id)).length}/${ids.length}`; }
   document.querySelectorAll(".day").forEach(card => {
     const rows = days.find(([d]) => String(d) === card.dataset.day)[1];
     const cnt = card.querySelector(".cnt");
@@ -359,6 +364,25 @@ for (const [day, rows] of days) {
   document.getElementById("chips").append(chip);
 }
 const dayNum = s => { const m = /(\d{1,2}) დეკემბერი/.exec(s || ""); return m ? +m[1] : null; };
+{
+  const rl = el("article", "", "card romelist");
+  rl.id = "rome-list"; rl.dataset.city = "რომი";
+  const rh = el("h3"), rt = el("span", "რომის სია");
+  rt.append(el("span", "🏛️ Google Maps", "cbadge ro"));
+  rh.append(rt, el("span", "", "cnt rcnt"));
+  rl.append(rh);
+  for (const [t, rows] of savedPlaces.filter(([t]) => t.startsWith("რომი"))) {
+    const g = el("div", "", "group");
+    g.append(el("h4", t.replace("რომი · ", "")), makeList(rows.map(([id, name, note]) => [id, "", name, note])));
+    rl.append(g);
+  }
+  document.getElementById("day-14").after(rl);
+  const lc = el("button", "", "chip list");
+  lc.type = "button"; lc.dataset.city = "რომი";
+  lc.append(document.createTextNode("📋"), el("small", "სია"), el("span", "რომი", "cc ro"));
+  lc.addEventListener("click", () => rl.scrollIntoView({ behavior: "smooth", block: "start" }));
+  document.querySelector('.chip[data-day="14"]').after(lc);
+}
 for (const [title, rows] of food) {
   document.getElementById("food-list").append(makeCard(title, rows, ([, , , note]) => {
     const d = dayNum(title) ?? dayNum(note); return d ? city(d) : title.startsWith("რომი") ? "რომი" : "both";
@@ -376,7 +400,7 @@ function applyFilter(f) {
   try { localStorage.setItem("italy-trip-city", f); } catch {}
   document.querySelectorAll(".filter button").forEach(b => b.setAttribute("aria-checked", b.dataset.f === f));
   const ok = c => f === "all" || c === "both" || c === f;
-  document.querySelectorAll(".day, .chip, li[data-city], a.mapslink[data-city]").forEach(n => n.toggleAttribute("data-hide", !ok(n.dataset.city)));
+  document.querySelectorAll(".day, .chip, .romelist, li[data-city], a.mapslink[data-city]").forEach(n => n.toggleAttribute("data-hide", !ok(n.dataset.city)));
   document.querySelectorAll(".card.filt").forEach(c => {
     const lis = c.querySelectorAll("li[data-city]");
     c.toggleAttribute("data-hide", lis.length > 0 && [...lis].every(li => li.hasAttribute("data-hide")));
