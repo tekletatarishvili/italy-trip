@@ -71,6 +71,13 @@ input:checked+span .task{text-decoration:line-through;color:var(--mute)}
 small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .empty{margin:0;padding:6px 16px 14px;color:var(--mute);font-size:14px}
 .mapslink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;margin:0 0 14px;box-shadow:0 6px 16px #e35d8a40}
+.filter{display:flex;gap:6px;margin-top:8px;justify-content:center}
+.filter button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 13px/1 inherit;font-family:inherit;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.filter button[aria-checked="true"]{background:#3b2230;color:#fff;border-color:#3b2230}
+.filter button[data-f="რომი"][aria-checked="true"]{background:#b4632a;border-color:#b4632a}
+.filter button[data-f="მილანი"][aria-checked="true"]{background:var(--rose);border-color:var(--rose)}
+[data-hide]{display:none!important}
+.nores{display:none;color:var(--mute);text-align:center;padding:20px}
 #status{color:#b4235a;font-size:13px;margin:6px 0 0}
 @media (min-width:700px){.tab{flex-direction:row;gap:8px;font-size:15px}}
 </style>
@@ -87,6 +94,11 @@ small.note{display:block;color:var(--mute);font-size:13px;margin-top:2px}
     <button class="tab" role="tab" id="t-plan" aria-controls="plan" aria-selected="true"><span class="ic">🗓️</span>გეგმა</button>
     <button class="tab" role="tab" id="t-food" aria-controls="food" aria-selected="false" tabindex="-1"><span class="ic">🍝</span>კვება</button>
     <button class="tab" role="tab" id="t-saved" aria-controls="saved" aria-selected="false" tabindex="-1"><span class="ic">📍</span>ადგილები</button>
+  </div>
+  <div class="filter" role="radiogroup" aria-label="ქალაქის ფილტრი">
+    <button type="button" role="radio" data-f="all" aria-checked="true">ყველა</button>
+    <button type="button" role="radio" data-f="მილანი" aria-checked="false">🏙️ მილანი</button>
+    <button type="button" role="radio" data-f="რომი" aria-checked="false">🏛️ რომი</button>
   </div>
 </div></div>
 
@@ -236,10 +248,12 @@ function updateProgress() {
     if (cnt) cnt.textContent = `${rows.filter(([id]) => checked.has(id)).length}/${rows.length}`;
   });
 }
-function makeList(rows) {
+function makeList(rows, cityOf) {
   const list = el("ul");
-  for (const [id, time, name, note] of rows) {
+  for (const row of rows) {
+    const [id, time, name, note] = row;
     const item = el("li"), label = el("label"), box = el("input");
+    if (cityOf) item.dataset.city = cityOf(row);
     box.type = "checkbox";
     box.checked = checked.has(id);
     if (!controls.has(id)) controls.set(id, []);
@@ -260,16 +274,16 @@ function makeList(rows) {
   }
   return list;
 }
-function makeCard(title, rows) {
-  const card = el("div", "", "card");
+function makeCard(title, rows, cityOf) {
+  const card = el("div", "", "card filt");
   card.append(el("h3", title));
   if (!rows.length) { card.append(el("p", "ამ დღისთვის გეგმები არ არის.", "empty")); return card; }
-  card.append(makeList(rows));
+  card.append(makeList(rows, cityOf));
   return card;
 }
 function makeDay(day, rows) {
   const card = el("article", "", "card day");
-  card.id = "day-" + day; card.dataset.day = day;
+  card.id = "day-" + day; card.dataset.day = day; card.dataset.city = city(day);
   const h = el("h3");
   const ttl = el("span", `${day} დეკემბერი`);
   ttl.append(el("span", (city(day) === "რომი" ? "🏛️ " : "🏙️ ") + city(day), "cbadge" + (city(day) === "რომი" ? " ro" : "")));
@@ -294,15 +308,42 @@ const wd = ["კვ", "ორ", "სამ", "ოთხ", "ხუთ", "პა�
 for (const [day, rows] of days) {
   document.getElementById("days").append(makeDay(day, rows));
   const chip = el("button", "", "chip");
-  chip.type = "button"; chip.dataset.day = day;
+  chip.type = "button"; chip.dataset.day = day; chip.dataset.city = city(day);
   chip.append(document.createTextNode(day), el("small", wd[new Date(2026, 11, day).getDay()]), el("span", city(day) === "რომი" ? "რომი" : "მილანი", "cc" + (city(day) === "რომი" ? " ro" : "")));
   chip.addEventListener("click", () => document.getElementById("day-" + day).scrollIntoView({ behavior: "smooth", block: "start" }));
   document.getElementById("chips").append(chip);
 }
-for (const [title, rows] of food) document.getElementById("food-list").append(makeCard(title, rows));
-for (const [title, rows] of savedPlaces) {
-  document.getElementById("saved-list").append(makeCard(title, rows.map(([id, name, note]) => [id, "", name, note])));
+const dayNum = s => { const m = /(\d{1,2}) დეკემბერი/.exec(s || ""); return m ? +m[1] : null; };
+for (const [title, rows] of food) {
+  document.getElementById("food-list").append(makeCard(title, rows, ([, , , note]) => {
+    const d = dayNum(title) ?? dayNum(note); return d ? city(d) : "both";
+  }));
 }
+for (const [title, rows] of savedPlaces) {
+  document.getElementById("saved-list").append(makeCard(title, rows.map(([id, name, note]) => [id, "", name, note]), ([id]) =>
+    id === "maps-chiesa" ? "both" : title.startsWith("რომი") ? "რომი" : "მილანი"));
+}
+for (const id of ["days", "food-list", "saved-list"]) { const p = el("p", "ამ ქალაქისთვის აქ არაფერია.", "nores"); p.id = "nores-" + id; document.getElementById(id).after(p); }
+let filter = "all";
+try { filter = localStorage.getItem("italy-trip-city") || "all"; } catch {}
+function applyFilter(f) {
+  filter = f;
+  try { localStorage.setItem("italy-trip-city", f); } catch {}
+  document.querySelectorAll(".filter button").forEach(b => b.setAttribute("aria-checked", b.dataset.f === f));
+  const ok = c => f === "all" || c === "both" || c === f;
+  document.querySelectorAll(".day, .chip, li[data-city]").forEach(n => n.toggleAttribute("data-hide", !ok(n.dataset.city)));
+  document.querySelectorAll(".card.filt").forEach(c => {
+    const lis = c.querySelectorAll("li[data-city]");
+    c.toggleAttribute("data-hide", lis.length > 0 && [...lis].every(li => li.hasAttribute("data-hide")));
+  });
+  for (const id of ["days", "food-list", "saved-list"]) {
+    const box = document.getElementById(id);
+    const any = [...box.children].some(c => !c.hasAttribute("data-hide"));
+    document.getElementById("nores-" + id).style.display = any ? "none" : "block";
+  }
+}
+document.querySelectorAll(".filter button").forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.f)));
+applyFilter(filter);
 updateProgress();
 
 // tabs
